@@ -8,15 +8,20 @@
   },
   "scripts": {
     "format": "prettier --write .",
-    "check": "prettier --check .",
+    "check": "sh scripts/check-typescript.sh && prettier --check . && pnpm typecheck",
     "security": "sh scripts/security.sh",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@types/node": "^24.19.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "prettier": "^3.10.3"
-  }
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3"
+  },
+  "type": "module"
 }
