@@ -14,3 +14,5 @@ El OpenAPI del repo `contracts` se escribe y revisa antes que el código; de él
 
 - La web avanza contra el mock y los errores están definidos desde el inicio.
   − Cada cambio de API exige dos PR, y la conformidad de la implementación debe comprobarse en CI.
+
+Ver también [ADR-0006](0006-todo-en-typescript.md): los tipos generados del contrato y todo el código son TypeScript.

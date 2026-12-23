@@ -10,6 +10,8 @@ Se cumplen por herramienta (hooks y CI), no por memoria. Las razones están en l
 
 ## Código
 
+- Todo en TypeScript, también la configuración y los scripts: el CI falla si se versiona un archivo JavaScript.
+
 - TypeScript `strict` y sin `any`.
 - Toda entrada externa se valida en el borde.
 - Errores `application/problem+json` con un `code` del catálogo; nunca se expone el mensaje interno.
