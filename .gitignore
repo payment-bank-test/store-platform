@@ -1,9 +1,4 @@
-node_modules/
-dist/
-coverage/
+node_modules
 .env
 .env.*
 !.env.example
-.terraform/
-*.tfstate*
-*.tfplan
