@@ -37,13 +37,21 @@ Módulos: `catalog`, `checkout`, `customers`, `deliveries`, cada uno con `domain
 | Método y ruta | Hace |
 |---|---|
 | `GET /products`, `GET /products/{id}` | Catálogo con unidades disponibles |
-| `POST /transactions` (`Idempotency-Key`) | Crea cliente, datos de entrega y transacción `PENDING` con número; calcula el total |
+| `POST /transactions` (`Idempotency-Key`) | Crea cliente, datos de entrega y transacción `PENDING` con número; calcula el total y entrega el `access_token` de la compra |
 | `POST /transactions/{id}/payment` | Recibe token de tarjeta y aceptaciones; reserva stock y envía el cobro |
 | `GET /transactions/{id}` | Estado; si sigue pendiente, lo concilia con la pasarela |
 | `GET /customers/{id}`, `GET /deliveries/{id}` | Consulta |
+| `GET /stock/{product_id}` | Unidades disponibles y reservadas |
 
-Errores `application/problem+json` con `code` estable. Las consultas de datos personales usan identificadores no
-adivinables y devuelven el correo y el teléfono enmascarados.
+Errores `application/problem+json` con `code` estable. El correo y el teléfono se devuelven enmascarados. El contrato del repo
+`contracts` es la referencia detallada.
+
+### Acceso sin inicio de sesión
+Un identificador no basta como permiso (OWASP API1, acceso a objetos sin autorización). Al crear la transacción la API
+entrega un `access_token`, que se exige en la cabecera `X-Transaction-Token` para consultarla, pagarla y ver su cliente y
+su entrega. Es el HMAC del identificador de la transacción con un secreto del servidor: no se guarda y se compara en tiempo
+constante. Sin cabecera responde `401`; con un token ajeno, `404`. Como repetir la creación devuelve el token, la
+`Idempotency-Key` es un UUID v4 secreto, válido 24 horas.
 
 ## Datos
 Una tabla por recurso: `products` (`available`, `reserved`), `transactions`, `customers`, `deliveries`. Las claves de
@@ -80,7 +88,7 @@ Por verificar: tokenización cifrada (JWE) en este ambiente.
 
 ## Web
 Cinco pasos: producto → modal (tarjeta, entrega) → resumen en *backdrop* (capa trasera y delantera) → resultado →
-producto. Móvil primero (375×667). Redux Toolkit; se persiste paso, datos de entrega, id de transacción y marca con
+producto. Móvil primero (375×667). Redux Toolkit; se persiste paso, datos de entrega, id y token de la transacción y marca con
 últimos 4 dígitos. Al recargar con una transacción en curso se consulta su estado; antes de eso no se vuelve a cobrar. Si
 la recarga ocurre antes de pagar, se pide la tarjeta otra vez. El diseño visual se decide aparte, en Pencil.
 
