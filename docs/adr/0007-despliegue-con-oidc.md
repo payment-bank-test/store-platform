@@ -14,5 +14,5 @@ mano, tras revisar el plan. Alternativa descartada: un script desde un equipo, m
 
 ## Consecuencias
 
-- No hay claves de AWS guardadas en GitHub y cada despliegue queda asociado a un commit.
-  − Un rol más que mantener, y quien pueda fusionar a `main` puede desplegar.
+- A favor: No hay claves de AWS guardadas en GitHub y cada despliegue queda asociado a un commit.
+- En contra: Un rol más que mantener, y quien pueda fusionar a `main` puede desplegar.
