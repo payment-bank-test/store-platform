@@ -3,8 +3,15 @@
 Aplicación para comprar un producto pagando con tarjeta en el ambiente de pruebas de una pasarela de pago. Este repo es
 el punto de entrada: enlaza el código, el diseño y las decisiones.
 
-> En construcción. Las URL desplegadas, el modelo de datos final, la cobertura, Swagger y la colección de Postman se
-> añaden a este README a medida que existan.
+> En construcción. El modelo de datos final, la cobertura y la colección de Postman se añaden a medida que existan.
+
+## Desplegado
+
+| Qué                     | Dirección                                           |
+| ----------------------- | --------------------------------------------------- |
+| Tienda                  | <https://d1cgnn4sv3ibz2.cloudfront.net>             |
+| API                     | <https://d1yuvdrewdegqi.cloudfront.net/v1/products> |
+| Documentación de la API | <https://d39bz24p8ynysa.cloudfront.net>             |
 
 ## Repositorios
 
