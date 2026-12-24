@@ -50,6 +50,6 @@ El compilador señala los pasos 2 y 3 si faltan. Si el método exige una acción
 
 ## Consecuencias
 
-- Añadir un método no toca las reglas de stock, cobro único ni conciliación.
-  − Con un solo método, la estrategia es una capa más que todavía no demuestra su valor.
-  − Un método nuevo toca tres sitios, no uno: es el precio de que el dominio no conozca al proveedor.
+- A favor: Añadir un método no toca las reglas de stock, cobro único ni conciliación.
+- En contra: Con un solo método, la estrategia es una capa más que todavía no demuestra su valor.
+- En contra: Un método nuevo toca tres sitios, no uno: es el precio de que el dominio no conozca al proveedor.

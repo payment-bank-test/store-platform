@@ -16,8 +16,8 @@ shell.
 
 ## Consecuencias
 
-- Una errata en la configuración se detecta al comprobar tipos: al convertirla aparecieron tipos sin declarar.
-- Un solo lenguaje en todo el proyecto.
-  − ESLint necesita `jiti` para leer su configuración.
-  − Se fija TypeScript 6: las herramientas de pruebas y lint aún no admiten la 7.
-  − La salida compilada (`dist/`) es JavaScript, como exige el entorno de ejecución; no se versiona.
+- A favor: Una errata en la configuración se detecta al comprobar tipos: al convertirla aparecieron tipos sin declarar.
+- A favor: Un solo lenguaje en todo el proyecto.
+- En contra: ESLint necesita `jiti` para leer su configuración.
+- En contra: Se fija TypeScript 6: las herramientas de pruebas y lint aún no admiten la 7.
+- En contra: La salida compilada (`dist/`) es JavaScript, como exige el entorno de ejecución; no se versiona.

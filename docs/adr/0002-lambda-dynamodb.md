@@ -12,5 +12,5 @@ API en Lambda detrás de API Gateway, datos en DynamoDB, SPA en S3 con CloudFron
 
 ## Consecuencias
 
-- Sin coste en reposo y sin servidores que administrar.
-  − Arranque en frío, y las consultas se diseñan por patrón de acceso: no hay joins.
+- A favor: Sin coste en reposo y sin servidores que administrar.
+- En contra: Arranque en frío, y las consultas se diseñan por patrón de acceso: no hay joins.

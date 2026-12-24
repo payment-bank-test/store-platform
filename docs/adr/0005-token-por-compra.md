@@ -12,5 +12,5 @@ Al crearla, la API entrega un token: HMAC del identificador con un secreto del s
 
 ## Consecuencias
 
-- No se guardan tokens ni sesiones.
-  − Un token no se puede revocar por separado, y quien lo robe del navegador accede a esa compra.
+- A favor: No se guardan tokens ni sesiones.
+- En contra: Un token no se puede revocar por separado, y quien lo robe del navegador accede a esa compra.

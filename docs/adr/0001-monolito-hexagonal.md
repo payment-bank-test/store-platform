@@ -12,5 +12,5 @@ Un solo servicio NestJS con módulos `catalog`, `checkout`, `customers` y `deliv
 
 ## Consecuencias
 
-- Un despliegue, límites verificados por lint y dominio probado sin dobles de infraestructura.
-  − Los módulos escalan juntos. Si el pago necesitara aislarse, su módulo ya tiene los puertos para salir.
+- A favor: Un despliegue, límites verificados por lint y dominio probado sin dobles de infraestructura.
+- En contra: Los módulos escalan juntos. Si el pago necesitara aislarse, su módulo ya tiene los puertos para salir.

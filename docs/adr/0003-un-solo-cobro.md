@@ -12,5 +12,5 @@ Antes de llamar a la pasarela, una escritura condicional marca la transacción y
 
 ## Consecuencias
 
-- Un doble clic, un reintento o dos pestañas no cobran dos veces.
-  − Si el envío se pierde antes de llegar, la transacción termina en error y la persona debe empezar otra.
+- A favor: Un doble clic, un reintento o dos pestañas no cobran dos veces.
+- En contra: Si el envío se pierde antes de llegar, la transacción termina en error y la persona debe empezar otra.
