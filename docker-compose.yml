@@ -1,0 +1,45 @@
+# Toda la API en local: `docker compose up --build`, y luego http://localhost:3000/v1/products
+# Solo hace falta Docker: el código se toma de los repositorios publicados. Para usar una copia local,
+# API_CONTEXT=../api docker compose up --build
+#
+# Para comprar hay que dar las llaves de prueba de la pasarela en un archivo `.env` junto a este (no se versiona).
+
+x-api: &api
+  build:
+    context: ${API_CONTEXT:-https://github.com/payment-bank-test/api.git#main}
+    target: local
+  image: coffee-store-api:local
+  environment:
+    DYNAMODB_ENDPOINT: http://dynamodb:8000
+    PRODUCTS_TABLE: coffee-store-products
+    TRANSACTIONS_TABLE: coffee-store-transactions
+    CUSTOMERS_TABLE: coffee-store-customers
+    DELIVERIES_TABLE: coffee-store-deliveries
+    IDEMPOTENCY_TABLE: coffee-store-idempotency
+    BASE_FEE_IN_CENTS: '300000'
+    DELIVERY_FEE_IN_CENTS: '800000'
+    ALLOWED_ORIGINS: http://localhost:5173
+    PAYMENT_API_URL: ${PAYMENT_API_URL:-}
+    PAYMENT_PUBLIC_KEY: ${PAYMENT_PUBLIC_KEY:-}
+    PAYMENT_PRIVATE_KEY: ${PAYMENT_PRIVATE_KEY:-}
+    PAYMENT_INTEGRITY_SECRET: ${PAYMENT_INTEGRITY_SECRET:-}
+    TOKEN_SECRET: ${TOKEN_SECRET:-}
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+    command: -jar DynamoDBLocal.jar -inMemory -sharedDb
+
+  # Crea las tablas y los cinco cafés; reintenta hasta que la base responda.
+  seed:
+    <<: *api
+    command: ['node', 'dist/seed.js']
+    restart: on-failure
+    depends_on: [dynamodb]
+
+  api:
+    <<: *api
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      seed: { condition: service_completed_successfully }
