@@ -43,7 +43,7 @@ puertos:     TransactionRepository · PaymentGateway · PaymentMethodStrategy (A
   hash del cuerpo. Si ya no hay unidades: `409 OUT_OF_STOCK` (sin reservar).
 - **Pagar:** primero carga las llaves. Luego una escritura atómica marca `payment_started_at` y el hash de la clave de
   pago (si no existe y sigue `PENDING`) y reserva (si hay). Solo quien gana llama a la pasarela: referencia = id de la
-  transacción, 8 s de espera y **cero reintentos**. Responde 202; no busca en la misma petición.
+  transacción, 8 s de espera y **cero reintentos**. Responde 202. Solo ante un rechazo definitivo busca en la misma petición, para liberar la unidad enseguida.
 - **Conflictos de escritura:** se leen las causas por posición. Solo una condición incumplida es una regla de negocio; un
   `TransactionConflict` se reintenta hasta 3 veces. Si persiste, no cambia nada: el pago ya enviado responde 202
   `PENDING` y la creación, `IDEMPOTENCY_IN_PROGRESS`.
