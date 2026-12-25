@@ -13,6 +13,17 @@ el punto de entrada: enlaza el código, el diseño y las decisiones.
 | API                     | <https://d1yuvdrewdegqi.cloudfront.net/v1/products> |
 | Documentación de la API | <https://d39bz24p8ynysa.cloudfront.net>             |
 
+## Levantar en local
+
+Solo hace falta Docker:
+
+```sh
+docker compose up --build   # base de datos, catálogo y API en http://localhost:3000/v1/products
+```
+
+El código se toma de los repositorios publicados. Las llaves de prueba de la pasarela, solo necesarias para comprar, van
+en un `.env` junto a `docker-compose.yml`.
+
 ## Repositorios
 
 | Repo                                                          | Contenido                             |
