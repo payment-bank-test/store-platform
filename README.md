@@ -138,6 +138,7 @@ La web añade un recorrido con Playwright en Chromium, Firefox y WebKit, en móv
   enmascarados en las consultas.
 - Permisos de AWS mínimos por tabla, secretos cifrados en Parameter Store y despliegue con OIDC, sin llaves fijas.
 - CI: gitleaks, osv-scanner, semgrep y Trivy.
+- [Revisión y riesgos aceptados](docs/seguridad.md).
 
 ## Levantar en local
 
