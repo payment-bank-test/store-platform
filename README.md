@@ -124,7 +124,7 @@ Jest, medido el 26/12/2026. CI falla por debajo del 80 %.
 
 | Repo  | Pruebas | Sentencias | Ramas   | Funciones | Líneas  |
 | ----- | ------- | ---------- | ------- | --------- | ------- |
-| `api` | 98      | 96.78 %    | 87.78 % | 97.67 %   | 98.34 % |
+| `api` | 105     | 96.99 %    | 88.64 % | 97.90 %   | 98.38 % |
 | `web` | 71      | 96.58 %    | 87.31 % | 94.63 %   | 97.99 % |
 
 La web añade un recorrido con Playwright en Chromium, Firefox y WebKit, en móvil y escritorio.
