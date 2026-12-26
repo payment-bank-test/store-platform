@@ -29,10 +29,10 @@ CloudFront y la API en Lambda como contenedor (ver `contenedores.md`).
 
 ## Opciones
 
-| Servidor de la imagen | A favor                  | En contra                                   |
-| --------------------- | ------------------------ | ------------------------------------------- |
-| **nginx**             | Pequeño y conocido       | Un archivo de configuración                 |
-| `vite preview`        | Sin configuración        | No está pensado para servir en un despliegue |
+| Servidor de la imagen | A favor            | En contra                                    |
+| --------------------- | ------------------ | -------------------------------------------- |
+| **nginx**             | Pequeño y conocido | Un archivo de configuración                  |
+| `vite preview`        | Sin configuración  | No está pensado para servir en un despliegue |
 
 ## Criterios de aceptación
 
