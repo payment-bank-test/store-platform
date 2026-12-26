@@ -18,11 +18,22 @@ el punto de entrada: enlaza el código, el diseño y las decisiones.
 Solo hace falta Docker:
 
 ```sh
-docker compose up --build   # base de datos, catálogo y API en http://localhost:3000/v1/products
+docker compose up --build   # web en http://localhost:5173 y API en http://localhost:3000/v1
 ```
 
 El código se toma de los repositorios publicados. Las llaves de prueba de la pasarela, solo necesarias para comprar, van
-en un `.env` junto a `docker-compose.yml`.
+en un `.env` junto a `docker-compose.yml`:
+
+```sh
+PAYMENT_API_URL=
+PAYMENT_PUBLIC_KEY=
+PAYMENT_PRIVATE_KEY=
+PAYMENT_INTEGRITY_SECRET=
+TOKEN_SECRET=          # cualquier cadena larga al azar
+```
+
+En AWS la web se sirve desde S3 con CloudFront y la API corre en Lambda como imagen de contenedor, sin servidores que
+mantener y con permisos temporales por rol. Las imágenes sirven para correr lo mismo en local o en un servidor propio.
 
 ## Repositorios
 
