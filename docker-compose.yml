@@ -1,6 +1,6 @@
-# Toda la API en local: `docker compose up --build`, y luego http://localhost:3000/v1/products
+# Todo en local: `docker compose up --build`, y luego http://localhost:5173 (API en http://localhost:3000/v1).
 # Solo hace falta Docker: el código se toma de los repositorios publicados. Para usar una copia local,
-# API_CONTEXT=../api docker compose up --build
+# API_CONTEXT=../api WEB_CONTEXT=../web docker compose up --build
 #
 # Para comprar hay que dar las llaves de prueba de la pasarela en un archivo `.env` junto a este (no se versiona).
 
@@ -43,3 +43,17 @@ services:
       - '127.0.0.1:3000:3000'
     depends_on:
       seed: { condition: service_completed_successfully }
+
+  web:
+    build:
+      context: ${WEB_CONTEXT:-https://github.com/payment-bank-test/web.git#main}
+      # Quedan escritas en el código del navegador: solo valores públicos.
+      args:
+        API_URL: http://localhost:3000/v1
+        PAYMENT_API_URL: ${PAYMENT_API_URL:-}
+        PAYMENT_PUBLIC_KEY: ${PAYMENT_PUBLIC_KEY:-}
+    image: coffee-store-web:local
+    ports:
+      # El mismo origen que la API admite.
+      - '127.0.0.1:5173:8080'
+    depends_on: [api]
