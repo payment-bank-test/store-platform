@@ -21,13 +21,13 @@ Se combinan dos ideas, cada una para una pregunta:
 | Capa             | Contiene                                                                                         |
 | ---------------- | ------------------------------------------------------------------------------------------------ |
 | `domain`         | `PaymentMethod`, unión discriminada por `type`, sin formatos del proveedor                       |
-| `application`    | El caso de uso de pago, las estrategias (validan y preparan el cobro) y el puerto de pasarela    |
+| `application`    | El caso de uso de pago, las estrategias (preparan el cobro) y el puerto de pasarela              |
 | `infrastructure` | El adaptador, que traduce cada `PaymentMethod` al formato del proveedor y sus estados al nuestro |
 
 - El caso de uso no cambia según el método: reserva el stock y cobra una sola vez ([ADR-0003](0003-un-solo-cobro.md)).
 - Las estrategias se registran en un `Record<PaymentMethod['type'], PaymentMethodStrategy>`: declarar un método sin su
   estrategia no compila.
-- Una misma batería de pruebas se aplica a todas las estrategias.
+- La forma de cada método se valida en HTTP; hoy las pruebas del pago cubren la única estrategia (corregido el 2026-12-27).
 - El contrato recibe `payment_method`, discriminado por `type`.
 - Un estado desconocido del proveedor nunca se interpreta: la transacción sigue pendiente y se concilia.
 - **Solo se implementa `CARD`.**
