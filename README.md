@@ -120,12 +120,12 @@ erDiagram
 
 ## Pruebas y cobertura
 
-Jest, medido el 26/12/2026. CI falla por debajo del 80 %.
+Jest, medido el 27/12/2026. CI falla por debajo del 80 %.
 
 | Repo  | Pruebas | Sentencias | Ramas   | Funciones | Líneas  |
 | ----- | ------- | ---------- | ------- | --------- | ------- |
-| `api` | 105     | 96.99 %    | 88.64 % | 97.90 %   | 98.38 % |
-| `web` | 71      | 96.58 %    | 87.31 % | 94.63 %   | 97.99 % |
+| `api` | 112     | 97.26 %    | 88.64 % | 98.05 %   | 98.45 % |
+| `web` | 76      | 96.71 %    | 88.30 % | 94.78 %   | 98.07 % |
 
 La web añade un recorrido con Playwright en Chromium, Firefox y WebKit, en móvil y escritorio.
 
