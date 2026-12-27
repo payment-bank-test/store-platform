@@ -8,7 +8,7 @@ Cuatro recursos (productos, transacciones, clientes, entregas) y un solo flujo d
 
 ## Decisión
 
-Un solo servicio NestJS con módulos `catalog`, `checkout`, `customers` y `deliveries`, cada uno en `domain`, `application` e `infrastructure`. Los casos de uso encadenan pasos con un tipo `Result` propio.
+Un solo servicio NestJS con módulos `catalog` y `checkout`, cada uno en `domain`, `application` e `infrastructure`; cliente y entrega viven en `checkout`, porque se escriben con la compra (corregido el 2026-12-27). Los casos de uso encadenan pasos con un tipo `Result` propio.
 
 ## Consecuencias
 
